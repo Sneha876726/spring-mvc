@@ -1,0 +1,29 @@
+package com.rest.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bean.Greeting;
+
+@RestController
+@RequestMapping("/test")
+public class HelloRestController {
+	
+	
+	@GetMapping("/hello")
+	public String getHello() {
+		return "welcome to rest api";
+	}
+	
+	@GetMapping("/greet")
+	public Greeting getMsg() {
+
+	    Greeting g = new Greeting();   // object create
+
+	    g.setId(1);                    // id set
+	    g.setMessage("Welcome to Spring REST API");  // message set
+
+	    return g;                      // object return
+	}
+}
